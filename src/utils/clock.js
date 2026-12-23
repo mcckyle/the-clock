@@ -1,22 +1,19 @@
 //File name: clock.js
 //Author: Kyle McColgan
-//Date: 2 October 2026
+//Date: 22 December 2026
 //Description: This file contains a helper function for the AnalogClock React project.
 
-export const getChicagoParts = () => {
+const chicagoFormatter = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Chicago",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+});
 
-    const now = new Date();
-
-    //Get the current time in Chicago Time.
-    const formatter = new Intl.DateTimeFormat("en-US", {
-        timeZone: "America/Chicago",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-    });
-
-    const parts = formatter.formatToParts(now);
+export const getChicagoParts = (now = new Date()) =>
+{
+    const parts = chicagoFormatter.formatToParts(now);
     const getPart = (type) => Number(parts.find((part) => part.type === type)?.value ?? 0);
 
     const seconds = getPart("second") + now.getMilliseconds() / 1000;

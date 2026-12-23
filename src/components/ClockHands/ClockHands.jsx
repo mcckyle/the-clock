@@ -1,14 +1,14 @@
 //File name: ClockHands.jsx
 //Author: Kyle McColgan
-//Date: 2 October 2026
+//Date: 22 December 2026
 //Description: This file contains the clock hands component for the Analog Clock React project.
 
 import styles from './ClockHands.module.css';
 
-export default function ClockHands()
+export default function ClockHands({ style })
 {
     return (
-        <div className={styles.hands}>
+        <div className={styles.hands} style={style}>
             <div className={styles.handWrapper}>
                 <div className={styles.hourHand} />
             </div>

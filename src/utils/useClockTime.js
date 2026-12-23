@@ -1,21 +1,22 @@
 //File name: useClockTime.js
 //Author: Kyle McColgan
-//Date: 2 October 2026
+//Date: 22 December 2026
 //Description: This file contains a utility function for the AnalogClock React project.
 
 import { useState, useEffect } from "react";
 import { getChicagoParts } from "./clock.js";
 
+const FRAME_INTERVAL = 1000 / 30;
+
 export default function useClockTime()
 {
-    const [time, setTime] = useState(getChicagoParts());
+    const [time, setTime] = useState(getChicagoParts);
 
     // Tick every second.
     useEffect(() =>
     {
         let frameId;
         let previousFrame = 0;
-        const FRAME_INTERVAL = 1000 / 30;
 
         const update = (timestamp) =>
         {

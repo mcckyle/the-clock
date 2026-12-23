@@ -1,6 +1,6 @@
 //File name: RomanNumerals.jsx
 //Author: Kyle McColgan
-//Date: 2 October 2026
+//Date: 22 December 2026
 //Description: This file contains the numerals component for the analog clock React project.
 
 import styles from "./RomanNumerals.module.css";
@@ -16,7 +16,7 @@ export default function RomanNumerals()
         <>
             {ROMAN.map((value, i) =>
             {
-                const angle = (i * 30 - 90) * (Math.PI / 180);
+                const angle = ((i * 30 - 90) * Math.PI) / 180;
                 const radius = 65.5;
 
                 const x = 100 + radius * Math.cos(angle);
